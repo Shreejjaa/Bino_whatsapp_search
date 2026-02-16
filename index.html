@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bino – WhatsApp Search Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 13px;
+      color: #cbd5f5;
+      margin-top: 14px;
+      display: block;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      color: #e5e7eb;
+      font-size: 14px;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: #22c55e;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      background: #22c55e;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #020617;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    .footer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="logo">Bino Search</div>
+    <div class="subtitle">
+      Discover local results using WhatsApp-first search.
+    </div>
+
+    <label>Category</label>
+    <select id="category">
+      <option>Food & Cafes</option>
+      <option>Local Services</option>
+      <option>Shopping</option>
+      <option>Jobs</option>
+      <option>Daily Needs</option>
+    </select>
+
+    <label>What are you looking for?</label>
+    <input 
+      id="query"
+      placeholder="eg. budget cafes near me"
+    />
+
+    <button onclick="searchBino()">
+      Search on WhatsApp
+    </button>
+
+    <div class="footer">
+      WhatsApp-native discovery for local search
+    </div>
+  </div>
+
+  <script>
+    function searchBino() {
+      const category = document.getElementById("category").value;
+      const query = document.getElementById("query").value.trim();
+
+      if (!query) {
+        alert("Enter what you want to search");
+        return;
+      }
+
+      const message = `Bino search | ${category} | ${query}`;
+      const encoded = encodeURIComponent(message);
+
+      // Generic WhatsApp redirect (works everywhere)
+      const link = `https://wa.me/?text=${encoded}`;
+      window.open(link, "_blank");
+    }
+  </script>
+
+</body>
+</html>
